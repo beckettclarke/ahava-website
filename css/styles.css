@@ -185,12 +185,8 @@ p{margin:0}
   max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);
 }
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand img{height:38px;width:auto}
-/* logo swap: white over the green hero (top), black on the blurred bar (scrolled) */
-.brand .logo-dark{display:none}
-.site-header.is-solid .brand .logo-light{display:none}
-.site-header.is-solid .brand .logo-dark{display:block}
-.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.brand img{height:40px;width:auto}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 .nav-links a{
   display:block;padding:.55em .9em;border-radius:100px;
   font-weight:500;font-size:.96rem;color:rgba(255,255,255,.86);
@@ -316,15 +312,14 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
   margin:0 6px;color:var(--muted-2);
 }
 .client-logo img{
-  max-height:46px;max-width:150px;width:auto;height:auto;
+  max-height:48px;max-width:152px;width:auto;height:auto;
   object-fit:contain;
   opacity:.78;
-  mix-blend-mode:multiply;       /* drops white logo backgrounds on the cream strip */
   transition:opacity .3s var(--ease);
 }
 .marquee:hover .client-logo img{opacity:1}
 /* Ryobi ships with generous internal padding, so it needs a larger box to read at the same weight */
-.client-logo.is-ryobi img{max-height:74px;max-width:178px}
+.client-logo.is-ryobi img{max-height:78px;max-width:182px}
 .client-logo .lbox{
   width:100%;height:60px;border-radius:12px;
   display:flex;align-items:center;justify-content:center;
@@ -566,6 +561,9 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
   .footer-top{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
 }
+@media (max-width:1160px){
+  .nav-phone{display:none}
+}
 @media (max-width:900px){
   .nav-links,.nav-phone{display:none}
   .nav-toggle{display:flex}
@@ -594,4 +592,149 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
   .footer-top{grid-template-columns:1fr}
   .footer-bottom{flex-direction:column;align-items:flex-start}
   .nav{height:68px}
+}
+
+/* =====================================================================
+   Additions: language toggle, photo note, banner hero, products,
+   spec table, box grid, offer cards
+   ===================================================================== */
+
+/* FR / language toggle */
+.nav-lang{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:.5em .85em;border-radius:100px;
+  font-weight:600;font-size:.86rem;letter-spacing:.04em;
+  color:#fff;box-shadow:inset 0 0 0 1.5px var(--line-dark);
+  transition:background .25s, color .25s, box-shadow .25s;
+}
+.nav-lang:hover{background:rgba(255,255,255,.12)}
+.site-header.is-solid .nav-lang{color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.site-header.is-solid .nav-lang:hover{background:rgba(21,24,15,.05)}
+.mobile-menu .nav-lang{align-self:flex-start;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong);margin-top:8px}
+
+/* genuine-facilities note */
+.photo-note{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.84rem;font-weight:500;color:var(--muted);
+  background:rgba(137,197,79,.12);border:1px solid var(--line);
+  padding:.5em .95em;border-radius:100px;
+}
+.section--dark .photo-note{color:var(--on-dark-muted);background:rgba(255,255,255,.05);border-color:var(--line-dark)}
+.photo-note svg{color:var(--green-700);flex:0 0 16px}
+.section--dark .photo-note svg{color:var(--green)}
+
+/* page hero with background photo */
+.page-hero{position:relative}
+.page-hero .hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  z-index:0;opacity:.20;
+}
+.page-hero .hero-bg + .hero-veil{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(12,33,19,.4),rgba(12,33,19,.85));
+}
+
+/* full-bleed image band */
+.image-band{position:relative;line-height:0}
+.image-band img{width:100%;height:clamp(280px,42vw,520px);object-fit:cover}
+.image-band .band-cap{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;line-height:1.5;
+  padding:26px var(--gutter);
+  background:linear-gradient(0deg,rgba(12,33,19,.78),transparent);
+  color:#fff;font-family:var(--font-display);font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:-.02em;
+}
+
+/* anchored product section */
+.prod{scroll-margin-top:100px}
+
+/* why-choose feature blocks */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,32px)}
+.why{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;gap:12px;
+}
+.why .ico{
+  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(137,197,79,.16);color:var(--green-700);
+}
+.why h3{font-size:1.25rem}
+.why p{color:var(--muted);font-size:.98rem}
+
+/* highlight chips row */
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.highlight{
+  border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--cream);
+  display:flex;flex-direction:column;gap:8px;
+}
+.highlight .hi-ico{color:var(--green-700)}
+.highlight b{font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.highlight span{font-size:.9rem;color:var(--muted)}
+
+/* spec table */
+.spec-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+.spec-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.spec-table th,.spec-table td{text-align:left;padding:13px 20px;border-bottom:1px solid var(--line)}
+.spec-table thead th{
+  background:var(--green-900);color:#fff;font-family:var(--font-body);font-weight:600;
+  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.spec-table tbody tr:nth-child(even){background:rgba(137,197,79,.05)}
+.spec-table tbody tr:hover{background:rgba(137,197,79,.12)}
+.spec-table tbody tr:last-child td{border-bottom:none}
+.spec-table .strength{
+  font-weight:600;color:var(--green-700);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.spec-table .item{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* box thumbnail grid */
+.box-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.box-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:14px 14px 12px;text-align:center;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.box-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.box-card img{width:100%;aspect-ratio:1/1;object-fit:contain;mix-blend-mode:multiply}
+.box-card span{display:block;margin-top:6px;font-size:.82rem;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* offer cards (special offers page) */
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,2.6vw,30px)}
+.offer{
+  position:relative;overflow:hidden;border-radius:var(--radius-lg);
+  background:var(--green-900);color:#fff;padding:38px;
+  display:flex;flex-direction:column;gap:14px;min-height:280px;
+}
+.offer::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(80% 100% at 100% 0%,rgba(137,197,79,.35),transparent 60%);
+}
+.offer.offer--accent{background:var(--red)}
+.offer.offer--accent::before{background:radial-gradient(80% 100% at 100% 0%,rgba(255,255,255,.22),transparent 60%)}
+.offer > *{position:relative;z-index:2}
+.offer .offer-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.offer.offer--accent .offer-kicker{color:#fff}
+.offer h3{color:#fff;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.offer p{color:rgba(255,255,255,.82)}
+.offer .btn{margin-top:auto;align-self:flex-start}
+
+/* sub-product chip nav on products page */
+.subnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.subnav a{
+  padding:.6em 1.1em;border-radius:100px;font-weight:600;font-size:.92rem;
+  color:#fff;box-shadow:inset 0 0 0 1.5px var(--line-dark);transition:background .25s;
+}
+.subnav a:hover{background:rgba(255,255,255,.12)}
+
+@media (max-width:1024px){
+  .box-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:900px){
+  .why-grid{grid-template-columns:1fr}
+  .highlights{grid-template-columns:1fr 1fr}
+  .offer-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .box-grid{grid-template-columns:repeat(3,1fr)}
+  .highlights{grid-template-columns:1fr}
+  .spec-table th,.spec-table td{padding:11px 14px;font-size:.9rem}
 }
