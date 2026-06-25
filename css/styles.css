@@ -738,3 +738,8 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
   .highlights{grid-template-columns:1fr}
   .spec-table th,.spec-table td{padding:11px 14px;font-size:.9rem}
 }
+
+/* certification badge logos */
+.cert .badge--logo{background:#fff;padding:6px;overflow:hidden}
+.cert .badge--logo img{width:100%;height:100%;object-fit:contain;display:block}
+.section--dark .cert .badge--logo{background:#fff}
